@@ -5,14 +5,13 @@ from pages.brand_interface.login_page import LoginPage
 from pages.brand_interface.task_management_page import BrandTaskManagementPage
 from data.accounts import BRAND_ACCOUNT
 
-def test_brand_approve_draft(page):
+def test_brand_approve_deliverable(page):
     login_page = LoginPage(page)
     login_page.goto()
     login_page.login(BRAND_ACCOUNT["email"], BRAND_ACCOUNT["password"])
     login_page.verify_login_success()
 
     task_page = BrandTaskManagementPage(page)
-    task_page.goto_task_management()
 
     project_root = Path(__file__).resolve().parents[2]
     json_path = project_root / "data" / "file" / "offer.json"
@@ -25,6 +24,7 @@ def test_brand_approve_draft(page):
     assert booking_items, "Không có offer type=Booking trong offer.json"
 
     for item in booking_items:
+        task_page.goto_task_management()
         task_id = str(item.get("task_id", "")).strip()
         if not task_id:
             continue

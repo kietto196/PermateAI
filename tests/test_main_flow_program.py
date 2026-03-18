@@ -6,6 +6,8 @@ from tests.partner import test_partner_run_campaign as partner_run_campaign
 
 from tests.partner import test_partner_task_draft
 from tests.brand import test_brand_task_draft
+from tests.partner import test_partner_task_deliverable
+from tests.brand import test_brand_task_deliverable
 
 
 from data.accounts import ADMIN_BASIC_AUTH
@@ -30,25 +32,27 @@ def run_in_new_context(browser, fn, *, http_credentials=None):
 
 def test_main_flow(browser):
     # run_in_new_browser(browser, affiliate_test.test_create_creator_program_with_affiliate_task)
-    # run_in_new_browser(browser, booking_test.test_create_creator_program_with_booking_task)
     # run_in_new_browser(browser, affiliate_test.test_create_creator_program_with_affiliate_task)
-    # run_in_new_browser(browser, booking_test.test_create_creator_program_with_booking_task)
+    run_in_new_browser(browser, booking_test.test_create_creator_program_with_booking_task)
+    run_in_new_browser(browser, booking_test.test_create_creator_program_with_booking_task)
 
-    # run_in_new_context(
-    #     browser,
-    #     admin_test.test_admin_program,
-    #     http_credentials={
-    #         "username": ADMIN_BASIC_AUTH["username"],
-    #         "password": ADMIN_BASIC_AUTH["password"],
-    #     },
-    # )
+    run_in_new_context(
+        browser,
+        admin_test.test_admin_program,
+        http_credentials={
+            "username": ADMIN_BASIC_AUTH["username"],
+            "password": ADMIN_BASIC_AUTH["password"],
+        },
+    )
 
-    # run_in_new_browser(browser, partner_test.test_partner_program)
+    run_in_new_browser(browser, partner_test.test_partner_program)
 
     # run_in_new_browser(browser, partner_run_campaign.test_partner_run_campaign)
 
     run_in_new_browser(browser, test_partner_task_draft.test_partner_submit_task)
     run_in_new_browser(browser, test_brand_task_draft.test_brand_approve_draft)
+    run_in_new_browser(browser, test_partner_task_deliverable.test_partner_submit_task_deliverable)
+    run_in_new_browser(browser, test_brand_task_deliverable.test_brand_approve_deliverable)
 
 
 

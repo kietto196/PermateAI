@@ -12,7 +12,6 @@ def test_brand_approve_draft(page):
     login_page.verify_login_success()
 
     task_page = BrandTaskManagementPage(page)
-    task_page.goto_task_management()
 
     project_root = Path(__file__).resolve().parents[2]
     json_path = project_root / "data" / "file" / "offer.json"
@@ -25,6 +24,7 @@ def test_brand_approve_draft(page):
     assert booking_items, "Không có offer type=Booking trong offer.json"
 
     for item in booking_items:
+        task_page.goto_task_management()
         task_id = str(item.get("task_id", "")).strip()
         if not task_id:
             continue

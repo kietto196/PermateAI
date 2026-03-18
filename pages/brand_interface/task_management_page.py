@@ -33,6 +33,12 @@ class BrandTaskManagementPage:
             "xpath=//p[normalize-space()='Completed']"
         ).first
 
+        self.create_conversion_booking = self.page.locator(
+            "xpath=//span[normalize-space()='Create']"
+        ).first
+
+        self.btn_yes_modal = self.page.locator("xpath=//button[normalize-space()='Yes']")
+
     def partner_link(self, program_name: str):
         self.page.locator(
             f"//span[@class='redirect-detail link text-limit' and normalize-space(text())='{program_name}']"
@@ -53,13 +59,15 @@ class BrandTaskManagementPage:
         self.search_input.press("Enter")
 
         self.spinner.wait_for(state="hidden", timeout=30000)
-        self.page.wait_for_timeout(800)
+        self.page.wait_for_timeout(2000)
 
         self.task_name_link.click()
         self.spinner.wait_for(state="hidden", timeout=30000)
+        self.page.wait_for_timeout(2000)
 
         self.partner_link(partner_name)
         self.spinner.wait_for(state="hidden", timeout=30000)
+        self.page.wait_for_timeout(2000)
 
     def approve_draft(self, feedback: str = "Draft"):
         self._dismiss_annoying_popups()
@@ -107,6 +115,10 @@ class BrandTaskManagementPage:
 
         self.spinner.wait_for(state="hidden", timeout=30000)
         self.page.wait_for_timeout(2000)
+
+        # Create Conversion Booking
+        self.create_conversion_booking.click()
+        self.spinner.wait_for(state="hidden", timeout=30000)
 
         # Verify Draft Completed
         expect(self.badge_deliverable_completed).to_be_visible(timeout=30000)

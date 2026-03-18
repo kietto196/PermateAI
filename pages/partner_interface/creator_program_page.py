@@ -21,9 +21,12 @@ class PartnerProgramPage:
             "//button[normalize-space()='Create']"
         )
 
+        self.btn_select_promotion = page.locator('button:has-text("Select promotion")')
+        self.dropdown_promotion_input = page.locator("//input[@name='dropdown-0']")
+
         # Modal confirm Yes/No
-        self.modal_confirm = page.get_by_role("dialog").filter(has_text=re.compile(r"Create contract from offer ID", re.I))
-        self.btn_yes = self.modal_confirm.get_by_role("button", name=re.compile(r"^Yes$", re.I))
+        self.modal_confirm = page.get_by_role("dialog").filter(has_text=re.compile(r"Create contract", re.I))
+        self.btn_yes = self.modal_confirm.get_by_role("button", name=re.compile(r"^Create$", re.I))
 
         # Modal: Fast Link
         self.modal_fastlink = page.locator("div").filter(
@@ -48,8 +51,13 @@ class PartnerProgramPage:
         except:
             pass
 
-    def open_creator_program_detail(self, offer_id: str):
+    def open_offer_detail(self, offer_id: str):
         url = f"https://partner.qa.permate.com/market/creator/{offer_id}"
+        self.page.goto(url)
+        self.page.wait_for_load_state("domcontentloaded")
+
+    def open_task_detail(self, task_id: str):
+        url = f"https://partner.qa.permate.com/market/task/{task_id}"
         self.page.goto(url)
         self.page.wait_for_load_state("domcontentloaded")
 
@@ -57,8 +65,10 @@ class PartnerProgramPage:
         self.btn_apply.wait_for(state="visible", timeout=30000)
         if self.btn_apply.is_visible():
             self.btn_apply.click()
-
             expect(self.modal_create_contract).to_be_visible(timeout=20000)
+
+            self.btn_select_promotion.click()
+            self.dropdown_promotion_input.click()
             expect(self.btn_create_contract).to_be_enabled(timeout=20000)
             self.btn_create_contract.click()
 

@@ -30,8 +30,8 @@ def test_create_creator_program_with_booking_task(page):
         external_task_id="1",
         payment_plan="Full payment",
         payout_value="10000",
-        social_platform="Youtube",
-        content_type="Shorts",
+        social_platform="Tiktok",
+        content_type="Video",
         content_requirement="Hello",
     )
     task_id = program_page.configure_task()

@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 
-from pages.partner_interface.login_page import LoginPage
-from pages.partner_interface.creator_program_page import PartnerProgramPage
 from data.accounts import PARTNER_ACCOUNT
+from pages.partner_interface.creator_program_page import PartnerProgramPage
+from pages.partner_interface.login_page import LoginPage
 from utils.offer_storage import update_fastlink_for_offer
 
 
@@ -25,12 +25,13 @@ def test_partner_program(page):
 
     for item in offers:
         offer_id = str(item.get("offer_id", "")).strip()
+        task_id = str(item.get("task_id", "")).strip()
         offer_type = str(item.get("type", "")).strip().lower()  # "affiliate" | "booking"
 
         if not offer_id:
             continue
 
-        partner_program.open_creator_program_detail(offer_id)
+        partner_program.open_task_detail(task_id)
         partner_program.apply_and_create_contract_if_needed()
 
         if offer_type == "booking":

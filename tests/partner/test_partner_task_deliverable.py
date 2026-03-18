@@ -6,14 +6,13 @@ from pages.partner_interface.task_management_page import PartnerTaskManagementPa
 from data.accounts import PARTNER_ACCOUNT
 
 
-def test_partner_submit_task(page):
+def test_partner_submit_task_deliverable(page):
     login_page = LoginPage(page)
     login_page.goto()
     login_page.login(PARTNER_ACCOUNT["email"], PARTNER_ACCOUNT["password"])
     login_page.verify_login_success()
 
     task_page = PartnerTaskManagementPage(page)
-    task_page.goto_task_management()
 
     project_root = Path(__file__).resolve().parents[2]
     json_path = project_root / "data" / "file" / "offer.json"
@@ -30,6 +29,7 @@ def test_partner_submit_task(page):
     assert image_path.exists(), f"Image not found: {image_path}"
 
     for item in booking_items:
+        task_page.goto_task_management()
         task_id = str(item.get("task_id", "")).strip()
         if not task_id:
             continue

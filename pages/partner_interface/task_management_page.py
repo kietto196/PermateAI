@@ -17,16 +17,15 @@ class PartnerTaskManagementPage:
             "xpath=//input[@id='assetsFieldHandle']"
         )
         self.btn_submit = page.locator("xpath=//button[normalize-space()='Submit']")
-        self.badge_submitted = page.locator("xpath=//p[normalize-space()='Submitted']")
+        self.badge_submitted = page.locator("xpath=(//p[normalize-space()='Submitted'])[last()]")
+        self.btn_submit_confirmation = page.locator("xpath=//button[normalize-space()='Submit confirmation']")
 
         self.deliverable_editor = page.locator("xpath=//div[@aria-label='Rich Text Editor, main']").first
 
-        self.post_upload = page.locator("xpath=//button[normalize-space()='Upload']")
+        self.post_upload = page.locator("xpath=//button[normalize-space()='Select post']")
 
-        self.select_post = page.locator("xpath=//div[@id='sl-select-post']//div[@class='content-dropdown']")
-        self.select_channel = page.locator("xpath=//div[@id='sl-select-post']//div[@class='item']").first
-        self.post = page.locator("xpath=//div[@class='select-post-column']//div[1]//div[1]//img[1]").first
-        self.btn_select = page.locator("xpath=//span[normalize-space()='Select']").first
+        self.post = page.locator("xpath=(//div[@class='select-post-column']//div[1]//div[1]//img[1])[2]").first
+        self.btn_select = page.locator("xpath=(//span[normalize-space()='Select'])[2]").first
 
 
 
@@ -63,6 +62,7 @@ class PartnerTaskManagementPage:
         # submit
         expect(self.btn_submit).to_be_enabled(timeout=30000)
         self.btn_submit.click()
+        self.btn_submit_confirmation.click()
         self.spinner.wait_for(state="hidden", timeout=30000)
 
         # verify Submitted
@@ -84,13 +84,8 @@ class PartnerTaskManagementPage:
         self.page.wait_for_timeout(5000)
 
         # post
-        self.post_upload.scroll_into_view_if_needed()
         self.post_upload.click()
         self.page.wait_for_timeout(1000)
-        expect(self.select_post).to_be_visible(timeout=30000)
-        self.select_post.click()
-        self.page.wait_for_timeout(1000)
-        self.select_channel.click()
         self.spinner.wait_for(state="hidden", timeout=30000)
         self.post.click()
         self.btn_select.click()
@@ -99,6 +94,7 @@ class PartnerTaskManagementPage:
         # submit
         expect(self.btn_submit).to_be_enabled(timeout=30000)
         self.btn_submit.click()
+        self.btn_submit_confirmation.click()
         self.spinner.wait_for(state="hidden", timeout=30000)
 
         # verify Submitted

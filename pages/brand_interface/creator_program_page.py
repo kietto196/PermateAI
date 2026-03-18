@@ -82,7 +82,8 @@ class CreatorProgramPage:
         self.content_type_option = lambda option_name: self.page.get_by_text(
             option_name, exact=True
         )
-        self.content_requirement_input = page.get_by_placeholder("Enter task requirement")
+        self.task_description_input = page.locator('[contenteditable="true"]').nth(0)
+        self.participation_requirement_input = page.locator('[contenteditable="true"]').nth(1)
         self.task_next_button = page.get_by_role("button", name=re.compile(r"Next", re.I))
         self.save_task_button_affiliate = page.get_by_role("button", name=re.compile(r"Save", re.I))
         self.save_task_button_booking = self.page.get_by_role(
@@ -176,7 +177,8 @@ class CreatorProgramPage:
         self.social_platform_option(social_platform).click()
         self.content_type_button.click()
         self.content_type_option(content_type).click()
-        self.content_requirement_input.fill(content_requirement)
+        self.task_description_input.fill(content_requirement)
+        self.participation_requirement_input.fill(content_requirement)
         self.task_next_button.click()
         expect(self.save_task_button_affiliate).to_be_visible(timeout=15000)
         self.page.wait_for_timeout(1000)
@@ -205,7 +207,8 @@ class CreatorProgramPage:
         self.payout_value_booking_input.fill(payout_value)
         self.social_platform_button.click()
         self.social_platform_option(social_platform).click()
-        self.content_requirement_input.fill(content_requirement)
+        self.task_description_input.fill(content_requirement)
+        self.participation_requirement_input.fill(content_requirement)
         expect(self.save_task_button_booking).to_be_visible(timeout=15000)
         self.page.wait_for_timeout(1000)
         self.save_task_button_booking.click()
