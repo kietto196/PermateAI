@@ -13,11 +13,11 @@ from tests.brand import test_brand_task_deliverable
 from data.accounts import ADMIN_BASIC_AUTH
 
 
-def run_in_new_browser(browser, test_func):
+def run_in_new_browser(browser, test_func, **kwargs):
     context = browser.new_context()
     page = context.new_page()
     try:
-        test_func(page)
+        test_func(page, **kwargs)
     finally:
         context.close()
 
@@ -33,8 +33,30 @@ def run_in_new_context(browser, fn, *, http_credentials=None):
 def test_main_flow(browser):
     # run_in_new_browser(browser, affiliate_test.test_create_creator_program_with_affiliate_task)
     # run_in_new_browser(browser, affiliate_test.test_create_creator_program_with_affiliate_task)
-    run_in_new_browser(browser, booking_test.test_create_creator_program_with_booking_task)
-    run_in_new_browser(browser, booking_test.test_create_creator_program_with_booking_task)
+    run_in_new_browser(
+        browser,
+        booking_test.test_create_creator_program_with_booking_task,
+        social_platform="Facebook",
+        content_type="Video/ Reels"
+    )
+    run_in_new_browser(
+        browser,
+        booking_test.test_create_creator_program_with_booking_task,
+        social_platform="Instagram",
+        content_type="Post"
+    )
+    run_in_new_browser(
+        browser,
+        booking_test.test_create_creator_program_with_booking_task,
+        social_platform="Tiktok",
+        content_type="Video"
+    )
+    run_in_new_browser(
+        browser,
+        booking_test.test_create_creator_program_with_booking_task,
+        social_platform="Youtube",
+        content_type="Video"
+    )
 
     run_in_new_context(
         browser,

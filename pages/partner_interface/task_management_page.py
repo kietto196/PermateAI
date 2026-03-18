@@ -41,7 +41,7 @@ class PartnerTaskManagementPage:
         self.search_input.fill(str(task_id))
         self.search_input.press("Enter")
         self.spinner.wait_for(state="hidden", timeout=30000)
-        self.page.wait_for_timeout(1000)
+        self.page.wait_for_timeout(2000)
         self.task_name_link.click()
 
 

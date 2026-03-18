@@ -73,9 +73,14 @@ class CreatorProgramPage:
         self.social_platform_button = page.get_by_role(
             "button", name=re.compile(r"Facebook|Instagram|Tiktok|Youtube", re.I)
         )
-        self.social_platform_option = lambda option_name: self.page.get_by_text(
-            option_name, exact=True
+        self.social_platform_option = lambda option_name: self.page.locator(
+            f"//span[@class='text text-limit word-break-all limit'][normalize-space()='{option_name}']"
         )
+        self.social_type_button = self.page.locator("xpath=//div[normalize-space()='Content type']/following-sibling::div[1]")
+        self.social_type_option = lambda option_name: self.page.locator(
+            f"//span[@class='text text-limit word-break-all limit'][normalize-space()='{option_name}']"
+        )
+
         self.content_type_button = page.get_by_role(
             "button", name=re.compile(r"Shorts|Video", re.I)
         )
@@ -118,7 +123,7 @@ class CreatorProgramPage:
         self.vertical_button.click()
         self.vertical_option(vertical).click()
         image_path = Path(
-            "/Users/hoangkiet/PycharmProjects/PermateAI/data/image/Program3.jpg"
+            "/Users/hoangkiet/PycharmProjects/PermateAI/data/image/Program1.jpg"
         )
         assert image_path.exists(), f"Image not found: {image_path}"
         self.cover_image_input.set_input_files(str(image_path))
@@ -207,6 +212,9 @@ class CreatorProgramPage:
         self.payout_value_booking_input.fill(payout_value)
         self.social_platform_button.click()
         self.social_platform_option(social_platform).click()
+        self.page.wait_for_timeout(1000)
+        self.social_type_button.click()
+        self.social_type_option(content_type).click()
         self.task_description_input.fill(content_requirement)
         self.participation_requirement_input.fill(content_requirement)
         expect(self.save_task_button_booking).to_be_visible(timeout=15000)

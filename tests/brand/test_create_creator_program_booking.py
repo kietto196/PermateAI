@@ -5,7 +5,12 @@ from data.accounts import BRAND_ACCOUNT
 from utils.offer_storage import save_offer_record
 
 
-def test_create_creator_program_with_booking_task(page):
+def test_create_creator_program_with_booking_task(
+    page,
+    social_platform="Tiktok",
+    content_type="Video"
+):
+
     # Login
     login_page = LoginPage(page)
     login_page.goto()
@@ -30,8 +35,8 @@ def test_create_creator_program_with_booking_task(page):
         external_task_id="1",
         payment_plan="Full payment",
         payout_value="10000",
-        social_platform="Tiktok",
-        content_type="Video",
+        social_platform=social_platform,
+        content_type=content_type,
         content_requirement="Hello",
     )
     task_id = program_page.configure_task()
