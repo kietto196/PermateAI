@@ -12,11 +12,11 @@ class BrandTaskManagementPage:
 
         # ==== Task detail (Brand) ====
         self.badge_draft_submitted = self.page.locator(
-            "xpath=//p[normalize-space()='Submitted']"
+            "xpath=//p[normalize-space()='Received']"
         ).first
 
         self.badge_deliverable_submitted = self.page.locator(
-            "xpath=//p[normalize-space()='Submitted']"
+            "xpath=//p[normalize-space()='Received']"
         ).first
 
         self.feedback_input = self.page.locator("xpath=//textarea[@placeholder='Enter feedback']")

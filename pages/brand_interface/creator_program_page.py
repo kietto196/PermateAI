@@ -8,6 +8,7 @@ class CreatorProgramPage:
     def __init__(self, page: Page):
         self.page = page
 
+        self.spinner = self.page.locator("//div[@class='sk-circle']")
         self.tab_offers = page.locator('a[data-target="offers"]')
         self.menu_creator_programs = page.locator('#offers').get_by_role("link", name="Creator Programs")
         self.btn_create_program = page.get_by_role("button", name=re.compile(r"Create program", re.I))
@@ -130,7 +131,9 @@ class CreatorProgramPage:
         editors = self.rich_text_editors()
         expect(editors).to_have_count(2, timeout=10000)
         editors.nth(0).scroll_into_view_if_needed()
+        self.page.wait_for_timeout(500)
         editors.nth(0).click()
+        self.page.wait_for_timeout(500)
         self.page.keyboard.type(description)
         editors.nth(1).scroll_into_view_if_needed()
         editors.nth(1).click()
@@ -178,10 +181,13 @@ class CreatorProgramPage:
         self.payout_type_affiliate_option(payout_type).click()
         self.payout_value_affiliate_input.fill(payout_value)
         self.bonus_value_affiliate_input.fill(bonus_value)
+
         self.social_platform_button.click()
         self.social_platform_option(social_platform).click()
-        self.content_type_button.click()
-        self.content_type_option(content_type).click()
+        self.page.wait_for_timeout(1000)
+        self.social_type_button.click()
+        self.social_type_option(content_type).click()
+
         self.task_description_input.fill(content_requirement)
         self.participation_requirement_input.fill(content_requirement)
         self.task_next_button.click()
@@ -298,7 +304,6 @@ class CreatorProgramPage:
         return offer_id
 
     def update_now_and_verify_and_submit(self, task_id: str):
-        self.page.wait_for_timeout(120000)
         self.btn_update_now.click()
         self.page.wait_for_timeout(1000)
         # 1) Tracking script: Landing page Pass + Tracking method Pass
@@ -318,3 +323,16 @@ class CreatorProgramPage:
         self.submit_button.click()
         self.page.wait_for_load_state("domcontentloaded")
         self.page.wait_for_timeout(2000)
+
+    def open_program_by_id(self, offer_id: str):
+        self.page.wait_for_load_state("domcontentloaded")
+        self.spinner.wait_for(state="hidden", timeout=30000)
+        row = self.page.locator("table tr").filter(
+            has=self.page.locator(f"text={offer_id}")
+        )
+        self.spinner.wait_for(state="hidden", timeout=30000)
+        row.locator("td").nth(2).locator("span").click()
+
+    def click_tracking_tab(self):
+        self.spinner.wait_for(state="hidden", timeout=30000)
+        self.page.get_by_text("Tracking").click()

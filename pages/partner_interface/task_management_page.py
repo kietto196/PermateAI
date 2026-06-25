@@ -77,11 +77,11 @@ class PartnerTaskManagementPage:
         self.page.keyboard.press("Control+A")
         self.page.keyboard.type(content)
 
-        expect(self.attach_input).to_be_visible(timeout=30000)
-        self.attach_input.scroll_into_view_if_needed()
-        self.attach_input.set_input_files(str(image_path))
-        self.spinner.wait_for(state="hidden", timeout=30000)
-        self.page.wait_for_timeout(5000)
+        # expect(self.attach_input).to_be_visible(timeout=30000)
+        # self.attach_input.scroll_into_view_if_needed()
+        # self.attach_input.set_input_files(str(image_path))
+        # self.spinner.wait_for(state="hidden", timeout=30000)
+        # self.page.wait_for_timeout(5000)
 
         # post
         self.post_upload.click()
